@@ -54,25 +54,33 @@ class IntegrationTests(unittest.TestCase):
     def start(self):
         self.app.event_gainFocus(self.obj, lambda: None)
 
-    def test_verified_versions_enabled_and_unknown_rejected(self):
-        import importlib.util
-        path = source.with_name("startallbackState.py")
-        spec = importlib.util.spec_from_file_location("verifiedLayouts", path)
-        layouts = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(layouts)
-        self.scope["SUPPORTED_HASHES"] = layouts.SUPPORTED_HASHES
-        self.scope["Path"] = lambda path: SimpleNamespace(read_bytes=lambda: b"fixture")
-        self.scope["log"].warning = lambda *args: None
-        for digest in (*layouts.SUPPORTED_HASHES, "0" * 64):
-            with self.subTest(digest=digest):
-                self.scope["hashlib"] = SimpleNamespace(sha256=lambda data: SimpleNamespace(hexdigest=lambda: digest))
-                app = self.scope["AppModule"]()
-                app.appPath = "fixture.exe"
-                app.is64BitProcess = True
-                self.assertEqual(app.sabSupportsLayout(), digest in layouts.SUPPORTED_HASHES)
-        app = self.scope["AppModule"]()
-        app.is64BitProcess = False
-        self.assertFalse(app.sabSupportsLayout())
+    def test_compatible_update_needs_no_executable_allowlist(self):
+        # No appPath, hash or product version is supplied; validated items still work.
+        self.app.is64BitProcess = True
+        self.obj.windowClassName = "TListView"
+        self.obj.role = "item"
+        self.obj.IAccessibleChildID = 1
+        classes = []
+        self.app.chooseNVDAObjectOverlayClasses(self.obj, classes)
+        self.assertEqual(classes, [type(self.obj)])
+        self.app.is64BitProcess = False
+        self.assertFalse(self.app.sabSupportsLayout())
+
+    def test_changed_item_is_skipped_without_disabling_other_items(self):
+        self.app.is64BitProcess = True
+        self.obj.windowClassName = "TListView"
+        self.obj.role = "item"
+        self.obj.IAccessibleChildID = 1
+        self.obj.name = "Setting"
+        def changed(obj):
+            raise ValueError("Changed item layout")
+        self.scope["readSetting"] = changed
+        classes = []
+        self.app.chooseNVDAObjectOverlayClasses(self.obj, classes)
+        self.assertEqual(classes, [])
+        self.scope["readSetting"] = lambda obj: self.state
+        self.app.chooseNVDAObjectOverlayClasses(self.obj, classes)
+        self.assertEqual(classes, [type(self.obj)])
 
     def test_checked_and_unchecked_preserve_existing_states(self):
         for checked in (True, False):

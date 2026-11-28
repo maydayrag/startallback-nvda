@@ -1,8 +1,7 @@
 """StartAllBack accessibility enhancements by 圓臉 (roundface)."""
 
 import ctypes
-import hashlib
-from pathlib import Path, PureWindowsPath
+from pathlib import PureWindowsPath
 
 import addonHandler
 import api
@@ -14,7 +13,7 @@ import winKernel
 from logHandler import log
 from controlTypes import Role, State
 from NVDAObjects.IAccessible import IAccessible
-from .startallbackState import decodeSetting, SUPPORTED_HASHES
+from .startallbackState import decodeSetting
 from NVDAObjects.IAccessible.sysListView32 import (
     LVITEM64, LVIF_PARAM,
     LVM_GETITEMW, LVM_GETITEMTEXTW, LVM_GETITEMCOUNT,
@@ -317,19 +316,9 @@ def transfer(function, process, remote, local):
 
 class AppModule(appModuleHandler.AppModule):
     def sabSupportsLayout(self):
-        # 此記憶體配置已針對這個執行檔查證。版本改變時不套用舊偏移量。
-        if not hasattr(self, "sabLayoutSupported"):
-            self.sabLayoutSupported = False
-            try:
-                self.sabLayoutSupported = (
-                    self.is64BitProcess
-                    and hashlib.sha256(Path(self.appPath).read_bytes()).hexdigest() in SUPPORTED_HASHES
-                )
-            except OSError:
-                log.debugWarning("Cannot verify StartAllBack executable", exc_info=True)
-            if not self.sabLayoutSupported:
-                log.warning("StartAllBack executable has an unverified layout; enhancements disabled")
-        return self.sabLayoutSupported
+        # 這裡只檢查 64 位元架構，不以版本或執行檔雜湊停用整個附加元件。
+        # 每個項目仍須通過 readSetting 的類型、大小及選項檢查，才會套用增強。
+        return self.is64BitProcess
 
     def chooseNVDAObjectOverlayClasses(self, obj, clsList):
         if (
