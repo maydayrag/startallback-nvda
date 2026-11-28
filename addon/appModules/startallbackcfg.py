@@ -14,7 +14,7 @@ import winKernel
 from logHandler import log
 from controlTypes import Role, State
 from NVDAObjects.IAccessible import IAccessible
-from .startallbackState import decodeSetting, SUPPORTED_SHA256
+from .startallbackState import decodeSetting, SUPPORTED_HASHES
 from NVDAObjects.IAccessible.sysListView32 import (
     LVITEM64, LVIF_PARAM,
     LVM_GETITEMW, LVM_GETITEMTEXTW, LVM_GETITEMCOUNT,
@@ -323,7 +323,7 @@ class AppModule(appModuleHandler.AppModule):
             try:
                 self.sabLayoutSupported = (
                     self.is64BitProcess
-                    and hashlib.sha256(Path(self.appPath).read_bytes()).hexdigest() == SUPPORTED_SHA256
+                    and hashlib.sha256(Path(self.appPath).read_bytes()).hexdigest() in SUPPORTED_HASHES
                 )
             except OSError:
                 log.debugWarning("Cannot verify StartAllBack executable", exc_info=True)

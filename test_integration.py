@@ -54,6 +54,26 @@ class IntegrationTests(unittest.TestCase):
     def start(self):
         self.app.event_gainFocus(self.obj, lambda: None)
 
+    def test_verified_versions_enabled_and_unknown_rejected(self):
+        import importlib.util
+        path = source.with_name("startallbackState.py")
+        spec = importlib.util.spec_from_file_location("verifiedLayouts", path)
+        layouts = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(layouts)
+        self.scope["SUPPORTED_HASHES"] = layouts.SUPPORTED_HASHES
+        self.scope["Path"] = lambda path: SimpleNamespace(read_bytes=lambda: b"fixture")
+        self.scope["log"].warning = lambda *args: None
+        for digest in (*layouts.SUPPORTED_HASHES, "0" * 64):
+            with self.subTest(digest=digest):
+                self.scope["hashlib"] = SimpleNamespace(sha256=lambda data: SimpleNamespace(hexdigest=lambda: digest))
+                app = self.scope["AppModule"]()
+                app.appPath = "fixture.exe"
+                app.is64BitProcess = True
+                self.assertEqual(app.sabSupportsLayout(), digest in layouts.SUPPORTED_HASHES)
+        app = self.scope["AppModule"]()
+        app.is64BitProcess = False
+        self.assertFalse(app.sabSupportsLayout())
+
     def test_checked_and_unchecked_preserve_existing_states(self):
         for checked in (True, False):
             self.state = {"checked": checked, "option": None}

@@ -1,4 +1,4 @@
-"""Verified StartAllBack 3.9.28.5423 x64 settings layout.
+"""Verified StartAllBack 3.9.28.5423 and 3.9.29.5433 x64 settings layout.
 
 Only reads via an injected reader. Does not send input or change settings.
 See LAYOUT.txt for executable offsets and drawing/keyboard-handler evidence.
@@ -6,6 +6,10 @@ See LAYOUT.txt for executable offsets and drawing/keyboard-handler evidence.
 import struct
 
 SUPPORTED_SHA256 = "a3a991e6d2e3da056eb4dbfcb5c560f78ae8511e4c44835ea03003f29cc64eca"
+SUPPORTED_HASHES = frozenset((
+    SUPPORTED_SHA256,
+    "c57ecd70bd8982b037397c2f6f0d527495032013ed94504963f69d12541bbe4f",
+))
 ITEM_SIZE = 0xA0
 
 
