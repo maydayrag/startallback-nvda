@@ -12,7 +12,7 @@ Static inspection on 2026-11-28 confirmed:
 - `TSettingsListItem` VMT at 0x5b9750 still reports size 0xa0 and the same class name.
 - Disassembly at 0x5bbbd4–0x5bbd47 (92 instructions, checkbox and option keyboard handling), 0x5bc4cb–0x5bc6b8 (110 instructions, state drawing), and 0x5bd83a–0x5bd87d (19 instructions, setting persistence) is identical to the retained 3.9.28 inspection.
 - All saved DFM resources are byte-identical except TFRMTRAY. Its sole change is the Seconds menu caption resource reference, from `@timedate.cpl,-1189` to `@powrprof.dll,-80`. The 14 combo boxes and their identifying structure are unchanged.
-- Version 0.5 no longer gates enhancements on an executable hash. Compatible updates can reuse the same add-on. Object class, size, options and read bounds continue to be validated per item; unrecognized items retain native NVDA behavior without disabling other items. Combo box labels continue to require the recognized page and control structure.
+- Version 1.0.5 no longer gates enhancements on an executable hash. Compatible updates can reuse the same add-on. Object class, size, options and read bounds continue to be validated per item; unrecognized items retain native NVDA behavior without disabling other items. Combo box labels continue to require the recognized page and control structure.
 
 These checks detect known structural mismatches but cannot guarantee compatibility with all future internal changes. New controls or incompatible layouts may require an add-on update.
 

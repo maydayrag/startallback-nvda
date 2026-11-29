@@ -8,7 +8,7 @@ Helps NVDA announce checkbox states, display options, Start button images, and l
 
 ## Installation
 
-Download `StartAllBack-0.5.nvda-addon` from [Releases](https://github.com/maydayrag/startallback-nvda/releases), install it with NVDA, and restart NVDA.
+Download `StartAllBack-1.0.5.nvda-addon` from [Releases](https://github.com/maydayrag/startallback-nvda/releases), install it with NVDA, and restart NVDA.
 
 ## Usage
 

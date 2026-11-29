@@ -10,7 +10,7 @@ StartAllBack Accessibility Enhancements
 
 ## 安裝
 
-從 [Releases](https://github.com/maydayrag/startallback-nvda/releases) 下載 `StartAllBack-0.5.nvda-addon`，以 NVDA 安裝並重新啟動 NVDA。
+從 [Releases](https://github.com/maydayrag/startallback-nvda/releases) 下載 `StartAllBack-1.0.5.nvda-addon`，以 NVDA 安裝並重新啟動 NVDA。
 
 ## 操作方式
 
