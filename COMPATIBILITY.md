@@ -1,5 +1,11 @@
 # Compatibility verification
 
+## StartAllBack 3.9.30.5441 x64
+
+On 2026-12-24, an installation labelled 1.0.5 still contained both Python modules from 1.0.4. NVDA logged that the executable check had disabled the enhancements. The user confirmed that speech returned on NVDA 2026.3.3 after restoring the published 1.0.5 modules. Version 1.0.6 ships those same modules and adds a build check for the obsolete restriction.
+
+The settings item class and size, all 12 form resources, and the inspected keyboard, drawing and persistence code match 3.9.29.5433. The user confirmed speech recovery, without a separate test of every control or braille output.
+
 ## StartAllBack 3.9.29.5433 x64
 
 The 1.0.4 executable hash check rejected this update and disabled all overlays.
